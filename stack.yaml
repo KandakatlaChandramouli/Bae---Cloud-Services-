@@ -1,0 +1,31 @@
+name: production-core-stack
+resources:
+  buckets:
+    - raw-data
+    - processed-data
+
+  queues:
+    - name: ingestion-dlq
+      visibility_timeout: 15
+      max_retries: 5
+    - name: ingestion-queue
+      visibility_timeout: 10
+      max_retries: 2
+      dead_letter_queue: ingestion-dlq
+
+  functions:
+    - name: data-transformer
+      memory_mb: 64
+      timeout_sec: 4
+      code: |
+        #!/bin/sh
+        read -r raw
+        echo "TRANSFORMED: $(echo $raw | tr 'a-z' 'A-Z')"
+
+  instances:
+    - name: api-gateway-node
+      memory_mb: 128
+      cpu_quota: 50000
+    - name: background-worker-node
+      memory_mb: 64
+      cpu_quota: 25000
