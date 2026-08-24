@@ -1,0 +1,12 @@
+=================================================================
+       BAE CHAOS INJECTION & FAULT TOLERANCE BENCHMARK (v0.6)    
+=================================================================
+[Chaos] Running Experiment 1: Raft Leader Kill & Failover Latency...
+[Chaos] Running Experiment 2: Storage Node Degradation & Quorum Availability...
+
+CHAOS EXPERIMENT   TRIALS   AVAILABILITY   MIN   P50   P95   P99   MAX
+------------------------------------------------------------------------------------------
+Raft Leader Failover (MTTR)            5    100.0%   268.598535ms   290.224448ms   352.288636ms   352.288636ms   352.288636ms
+Degraded Storage Write (W=2, 1 Dead)   20   100.0%   285.338µs      424.051µs      1.149845ms     1.149845ms     1.149845ms
+Degraded Storage Read (R=2, 1 Dead)    20   100.0%   187.284µs      229.647µs      339.224µs      339.224µs      339.224µs
+=================================================================

@@ -1,0 +1,11 @@
+name: resilient-prod-stack
+resources:
+  instances:
+    - name: web-service
+      memory_mb: 64
+      cpu_quota: 50000
+      replicas: 3
+    - name: queue-processor
+      memory_mb: 32
+      cpu_quota: 25000
+      replicas: 2
